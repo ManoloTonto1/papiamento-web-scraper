@@ -1,16 +1,21 @@
 # papiamento-web-scraper
 
 Scrapers that collect Papiamento text (with a focus on Aruban Papiamento) for the
-[Papiamento-ML](../Papiamento-ML) project. Every scraper is polite (one request at a time, a fixed delay
+[Papiamento-ML](https://github.com/ManoloTonto1/Papiamento-ML) project. Every scraper is polite (one request at a time, a fixed delay
 between requests, a generic User-Agent, back-off on errors) and resumable (re-running skips what is
 already on disk).
+
+**2026 update.** The original Selenium scraper (`webscraper.py`, 2022) is replaced by API-based scrapers that are faster,
+gentler on the sites and resumable. Together they collected about 32k news posts, 1,256 gobierno.aw pages (with
+Dutch and English twins for alignment) and several thousand archive.org newspaper issues from the Biblioteca
+Nacional Aruba. Scraped text is copyrighted and is used locally only; this repo contains code, not data.
 
 Requirements: Python 3.10+, `requests`, and `beautifulsoup4` for `gobierno_aw_scraper.py`.
 
 | Script | Source | Output |
 |---|---|---|
 | `archive_text_scraper.py` | archive.org OCR text of Papiamento items | one `.txt` per item |
-| `wp_news_scraper.py` | any WordPress site's REST API (used for 24ora.com) | `posts.jsonl` + category/tag maps |
+| `wp_news_scraper.py` | any WordPress site's REST API (used for a local Aruban news site) | `posts.jsonl` + category/tag maps |
 | `gobierno_aw_scraper.py` | www.gobierno.aw, Papiamento pages with their Dutch/English twins | `pages.jsonl` |
 | `webscraper.py` | legacy Selenium scraper | broken, kept for reference only |
 
@@ -41,7 +46,7 @@ Downloads every post of a WordPress site through `/wp-json/wp/v2/posts` (no HTML
 id first so pagination stays stable while new posts are published.
 
 ```bash
-python wp_news_scraper.py --site https://24ora.com --out ../Papiamento-ML/data/raw/news_24ora
+python wp_news_scraper.py --site https://example-news.aw --out ../Papiamento-ML/data/raw/news_site
 ```
 
 - Output: `<out>/posts.jsonl`, one JSON object per post: `id, date, modified, link, title, excerpt, text,
