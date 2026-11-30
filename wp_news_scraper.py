@@ -79,7 +79,7 @@ def fetch_terms(client, api, kind, out):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--site", required=True, help="e.g. https://24ora.com")
+    p.add_argument("--site", required=True, help="site root, e.g. https://news.example.com")
     p.add_argument("--out", required=True)
     p.add_argument("--per-page", type=int, default=100)
     p.add_argument("--delay", type=float, default=2.0, help="seconds between requests (keep >= 2)")

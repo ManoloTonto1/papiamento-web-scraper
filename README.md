@@ -17,6 +17,7 @@ Requirements: Python 3.10+, `requests`, and `beautifulsoup4` for `gobierno_aw_sc
 | `archive_text_scraper.py` | archive.org OCR text of Papiamento items | one `.txt` per item |
 | `wp_news_scraper.py` | any WordPress site's REST API (used for a local Aruban news site) | `posts.jsonl` + category/tag maps |
 | `gobierno_aw_scraper.py` | www.gobierno.aw, Papiamento pages with their Dutch/English twins | `pages.jsonl` |
+| `storyweaver_scraper.py` | StoryWeaver (CC BY 4.0 children's books) metadata for one language | `books.jsonl` |
 | `webscraper.py` | legacy Selenium scraper | broken, kept for reference only |
 
 ## archive_text_scraper.py
@@ -76,6 +77,22 @@ python gobierno_aw_scraper.py --out ../Papiamento-ML/data/raw/gobierno_aw [--lim
 - Resumable: pages already in `pages.jsonl` are skipped.
 - Politeness: `--delay` seconds between requests (default 1), back-off on 429/5xx. robots.txt only blocks
   a list of SEO crawlers.
+
+## storyweaver_scraper.py
+
+Lists every StoryWeaver book in a language (default `Papiamento (Aruba)`) through StoryWeaver's public API and
+records what CC BY 4.0 attribution needs: title, URL, level, publication date, translator/authors,
+illustrators, publisher, and the original story it was translated from (title, URL, authors).
+
+```bash
+python storyweaver_scraper.py --out ../Papiamento-ML/data/raw/storyweaver [--language "Papiamento (Aruba)"]
+```
+
+- Output: `<out>/books.jsonl`, one JSON object per book. Resumable.
+- It does not download page text: StoryWeaver's reading endpoint requires an authorised user. The Aruban
+  books' text is on archive.org as OCR (`identifier:BNA-DIG-STORYWEAVER-*`, fetch with
+  `archive_text_scraper.py --query`), and a registered StoryWeaver user can download books as PDF/ePub.
+- Politeness: `--delay` seconds between requests (default 2), back-off on 429/5xx.
 
 ## webscraper.py (legacy)
 
